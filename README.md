@@ -1,2 +1,2 @@
 # Automatizar
-Site de front, aplicativo de estilo.
+Site de fronte e estilo de aplicativo de estilo.
