@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>BlueSystem v2.0</title>
+
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+  }
+  
+  body{
+    background:#F0F4F8;
+    color:#1e293b;
+    transition:0.3s;
+  }
+
+  /* DARK MODE */
+  .dark-mode{
+    background:#0f172a;
+    color:white;
+  }
+
+  .dark-mode .card{
+    background:#1e293b;
+    color:white;
+  }
+
+  .dark-mode .card p{
+    color:#cbd5e1;
+  }
+
+  .dark-mode .automation-card{
+    background:#1e293b;
+  }
+
+  .dark-mode input,
+  .dark-mode textarea,
+  .dark-mode select{
+    background:#334155;
+    color:white;
+    border:none;
+  }
+
+  /* HEADER */
+  header{
+    background:linear-gradient(to right,#1d4ed8,#3b82f6);
+    padding:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .header-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    color:white;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .logo-icon{
+    width:45px;
+    height:45px;
+    background:white;
+    color:#2563eb;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+  }
+
+  .status{
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+
+  .user-circle{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#60a5fa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    border:2px solid rgba(255,255,255,0.3);
+  }
+
+  #clock{
+    font-weight:bold;
+  }
+
+  /* MAIN */
+  main{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+  }
+
+  .top-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:30px;
+  }
+
+  .top-section h2{
+    color:#1e3a8a;
+  }
+
+  .dark-mode .top-section h2 {
+    color: #93c5fd;
+  }
+
+  .counter{
+    background:#eff6ff;
+    border:1px solid #dbeafe;
+    padding:10px 18px;
+    border-radius:10px;
+    color:#2563eb;
+    font-weight:bold;
+    font-family:monospace;
+  }
+
+  /* SEARCH */
+  #searchInput{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #dbeafe;
+    margin-bottom:20px;
+    outline:none;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar{
+    width:100%;
+    height:12px;
+    background:#dbeafe;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:35px;
+  }
+
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:#2563eb;
+    transition:0.4s;
+  }
+
+  /* GRID */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+  }
+
+  /* CARD */
+  .card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    position:relative;
+    border-bottom:5px solid #2563eb;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+  }
+
+  .card:hover{
+    transform:translateY(-5px);
+  }
+
+  .badge{
+    position:absolute;
+    top:-15px;
+    left:-15px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#2563eb;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    border:2px solid white;
+  }
+
+  .icon{
+    width:70px;
+    height:70px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-bottom:20px;
+  }
+
+  .installed-icon{
+    background:#2563eb;
+    color:white;
+  }
+
+  .not-installed-icon{
+    background:#dbeafe;
+    color:#2563eb;
+  }
+
+  .card h3{
+    margin-bottom:10px;
+  }
+
+  .card p{
+    color:#64748b;
+    margin-bottom:25px;
+    line-height:1.6;
+  }
+
+  /* BUTTONS */
+  .btn,
+  .automation-btn,
+  .config-btn{
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  .btn{
+    width:100%;
+  }
+
+  .install{
+    background:#2563eb;
+    color:white;
+  }
+
+  .install:hover{
+    background:#1d4ed8;
+  }
+
+  .remove{
+    background:#ef4444;
+    color:white;
+  }
+
+  .remove:hover{
+    background:#dc2626;
+  }
+
+  .btn:disabled{
+    cursor:not-allowed;
+  }
+
+  .config-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+  
+  .config-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .backup-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .backup-btn:hover {
+    background: #059669;
+  }
+
+  /* AUTOMATION */
+  .automation-panel{
+    margin-top:60px;
+  }
+
+  .automation-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:30px;
+  }
+
+  .automation-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .automation-card h3{
+    margin-bottom:10px;
+  }
+
+  .automation-card p{
+    margin-bottom:20px;
+    color:#64748b;
+  }
+
+  input,
+  textarea,
+  select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #dbeafe;
+    margin-bottom:15px;
+    outline:none;
+  }
+
+  textarea{
+    resize:none;
+    min-height:100px;
+  }
+
+  .automation-btn{
+    width:100%;
+    background:#2563eb;
+    color:white;
+  }
+
+  .automation-btn:hover{
+    background:#1d4ed8;
+  }
+
+  /* TASK LIST DESIGN */
+  .task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .dark-mode .task-item {
+    background: #334155;
+    border-color: #475569;
+  }
+
+  .task-item div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .task-item span.done {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+
+  .task-item button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* CUSTOM AUTOMATIONS */
+  .custom-automations{
+    margin-top:40px;
+  }
+
+  /* NOTIFICATION */
+  #notification{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#2563eb;
+    color:white;
+    padding:15px 20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    opacity:0;
+    transition:0.4s;
+    z-index:999;
+    font-weight:bold;
+    pointer-events: none;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .header-container{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .top-section{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">#</div>
+        <h1>Automação no-code v2.0</h1>
+      </div>
+
+      <div class="status">
+        <div id="clock"></div>
+        <button class="config-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="backup-btn" onclick="exportBackup()">💾 Fazer Backup</button>
+        <div class="user-circle">JS</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-section">
+      <h2>Instalação de Módulos</h2>
+      <div class="counter" id="counter">0 / 4 Completos</div>
+    </div>
+
+    <input type="text" id="searchInput" placeholder="Pesquisar módulos..." onkeyup="searchModules()">
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="grid" id="servicesGrid">
+      <div class="card" data-name="analytics">
+        <div class="badge">1</div>
+        <div class="icon not-installed-icon">📊</div>
+        <h3>Analytics</h3>
+        <p>Monitoramento de dados em tempo real.</p>
+        <button class="btn install" onclick="toggleService(this)">Instalar Agora</button>
+      </div>
+
+      <div class="card" data-name="security">
+        <div class="badge">2</div>
+        <div class="icon not-installed-icon">🛡️</div>
+        <h3>Security</h3>
+        <p>Proteção contra ameaças de links e downloads externos.</p>
+        <button class="btn install" onclick="toggleService(this)">Instalar Agora</button>
+      </div>
+
+      <div class="card" data-name="dev consoler">
+        <div class="badge">3</div>
+        <div class="icon not-installed-icon">💻</div>
+        <h3>Dev consoler</h3>
+        <p>Ferramentas básicas de desenvolvimento.</p>
+        <button class="btn install" onclick="toggleService(this)">Instalar Agora</button>
+      </div>
+
+      <div class="card" data-name="cloud sync">
+        <div class="badge">4</div>
+        <div class="icon not-installed-icon">☁️</div>
+        <h3>Cloud Sync</h3>
+        <p>Sincronização em nuvem.</p>
+        <button class="btn install" onclick="toggleService(this)">Instalar Agora</button>
+      </div>
+    </div>
+
+    <div class="automation-panel">
+      <h2>Central de Automações Inteligentes</h2>
+
+      <div class="automation-grid">
+        <div class="automation-card">
+          <h3>📋 Lista de Tarefas</h3>
+          <input type="text" id="taskInput" placeholder="Nova tarefa">
+          <button class="automation-btn" onclick="addTask()">Adicionar</button>
+          <div id="taskList"></div>
+        </div>
+
+        <div class="automation-card">
+          <h3>⏱️ Pomodoro</h3>
+          <p>25 minutos de foco.</p>
+          <h2 id="timer">25:00</h2>
+          <button class="automation-btn" onclick="startPomodoro()">Iniciar</button>
+          <button class="automation-btn" onclick="pausePomodoro()" style="margin-top:10px;">⏸️ Pausar</button>
+          <button class="automation-btn" onclick="resetPomodoro()" style="margin-top:10px;">🔄 Reiniciar</button>
+        </div>
+
+        <div class="automation-card">
+          <h3>⏰ Alarme</h3>
+          <p>Configure lembretes automáticos.</p>
+          <input type="time" id="alarmTime">
+          <button class="automation-btn" onclick="setAlarm()">Ativar Alarme</button>
+          <div id="alarmStatus" style="margin-top:10px; font-weight:bold; color:#2563eb;"></div>
+        </div>
+
+        <div class="automation-card">
+          <h3>💬 Resposta Automática</h3>
+          <p>Salve respostas rápidas.</p>
+          <textarea id="autoReplyMessage" placeholder="Digite aqui..."></textarea>
+          <button class="automation-btn" onclick="saveAutoReply()">Salvar Resposta</button>
+          <div id="replyStatus" style="margin-top:10px; color: green; font-weight: bold;"></div>
+        </div>
+
+        <div class="automation-card">
+          <h3>🎯 Modo Foco</h3>
+          <p>O sistema detecta saída da aba.</p>
+          <button id="btnFocus" class="automation-btn" onclick="activateFocusMode()">🎯 Ativar Foco</button>
+          <div id="focusStatus" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+
+        <div class="automation-card">
+          <h3>⚙️ Nova Automação</h3>
+          <p>Crie automações personalizadas.</p>
+          <input type="text" id="automationName" placeholder="Nome da automação">
+          <textarea id="automationDescription" placeholder="Descrição..."></textarea>
+          <select id="automationCategory">
+            <option>📚 Produtividade</option>
+            <option>💬 Mensagens</option>
+            <option>🔒 Segurança</option>
+            <option>⚙️ Sistema</option>
+          </select>
+          <button class="automation-btn" onclick="createAutomation()">➕ Criar Automação</button>
+        </div>
+      </div>
+
+      <div class="custom-automations">
+        <h2 style="margin-top:40px;">Automações Criadas</h2>
+        <div id="automationList" class="automation-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="notification"></div>
+
+  <script>
+    /* CLOCK */
+    function updateClock(){
+      document.getElementById("clock").innerText = new Date().toLocaleTimeString("pt-BR");
+    }
+    setInterval(updateClock,1000);
+    updateClock();
+
+    /* DARK MODE */
+    function toggleDarkMode(){
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+    }
+
+    /* NOTIFICATION */
+    function showNotification(message){
+      const n = document.getElementById("notification");
+      n.innerText = message;
+      n.style.opacity = "1";
+      setTimeout(()=> n.style.opacity="0",3000);
+    }
+
+    /* MÓDULOS (INSTALADOR, COUNTER E BARRA DE PROGRESSO) */
+    function toggleService(button) {
+      const card = button.parentElement;
+      const iconDiv = card.querySelector(".icon");
+      
+      if (button.classList.contains("install")) {
+        // Mudar para instalado
+        button.classList.remove("install");
+        button.classList.add("remove");
+        button.innerText = "Remover Módulo";
+        iconDiv.classList.remove("not-installed-icon");
+        iconDiv.classList.add("installed-icon");
+        showNotification(`Módulo ${card.querySelector("h3").innerText} instalado!`);
+      } else {
+        // Mudar para desinstalado
+        button.classList.remove("remove");
+        button.classList.add("install");
+        button.innerText = "Instalar Agora";
+        iconDiv.classList.remove("installed-icon");
+        iconDiv.classList.add("not-installed-icon");
+        showNotification(`Módulo ${card.querySelector("h3").innerText} removido!`);
+      }
+      updateCounter();
+      saveModulesState();
+    }
+
+    function updateCounter() {
+      const total = document.querySelectorAll(".card").length;
+      const installed = document.querySelectorAll(".card .installed-icon").length;
+      
+      document.getElementById("counter").innerText = `${installed} / ${total} Completos`;
+      
+      const percentage = total > 0 ? (installed / total) * 100 : 0;
+      document.getElementById("progressFill").style.width = `${percentage}%`;
+    }
+
+    function saveModulesState() {
+      const states = [];
+      document.querySelectorAll(".card").forEach((card, index) => {
+        const isInstalled = card.querySelector(".icon").classList.contains("installed-icon");
+        states.push({ index, isInstalled });
+      });
+      localStorage.setItem("modulesState", JSON.stringify(states));
+    }
+
+    function loadModulesState() {
+      const states = JSON.parse(localStorage.getItem("modulesState"));
+      if (!states) {
+        updateCounter();
+        return;
+      }
+      const cards = document.querySelectorAll(".card");
+      states.forEach(state => {
+        const card = cards[state.index];
+        if (card) {
+          const button = card.querySelector(".btn");
+          const iconDiv = card.querySelector(".icon");
+          if (state.isInstalled) {
+            button.classList.remove("install");
+            button.classList.add("remove");
+            button.innerText = "Remover Módulo";
+            iconDiv.classList.remove("not-installed-icon");
+            iconDiv.classList.add("installed-icon");
+          }
+        }
+      });
+      updateCounter();
+    }
+
+    /* SEARCH MODULES */
+    function searchModules() {
+      const filter = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll(".card").forEach(card => {
+        const name = card.getAttribute("data-name") || card.querySelector("h3").innerText.toLowerCase();
+        if (name.includes(filter)) {
+          card.style.display = "";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    /* TASKS (Lógica Corrigida para salvar Objetos e não HTML bruto) */
+    function saveTasks(){
+      const tasks = [];
+      document.querySelectorAll(".task-item").forEach(taskItem => {
+        tasks.push({
+          text: taskItem.querySelector("span").innerText,
+          done: taskItem.querySelector("input").checked
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function loadTasks(){
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+      tasks.forEach(task => {
+        renderTask(task.text, task.done);
+      });
+    }
+
+    function renderTask(text, done = false) {
+      const taskList = document.getElementById("taskList");
+      const div = document.createElement("div");
+      div.className = "task-item";
+      
+      div.innerHTML = `
+        <div>
+          <input type="checkbox" ${done ? "checked" : ""} onchange="toggleTaskCheck(this)">
+          <span class="${done ? 'done' : ''}">${text}</span>
+        </div>
+        <button onclick="removeTask(this)">❌</button>
+      `;
+      taskList.appendChild(div);
+    }
+
+    function addTask(){
+      const input = document.getElementById("taskInput");
+      if(!input.value.trim()) return;
+
+      renderTask(input.value.trim(), false);
+      input.value = "";
+      saveTasks();
+    }
+
+    function toggleTaskCheck(checkbox) {
+      const span = checkbox.nextElementSibling;
+      if (checkbox.checked) {
+        span.classList.add("done");
+      } else {
+        span.classList.remove("done");
+      }
+      saveTasks();
+    }
+
+    function removeTask(button){
+      button.parentElement.remove();
+      saveTasks();
+    }
+
+    /* POMODORO */
+    let pomodoroInterval = null;
+    let pomodoroTimeLeft = 25 * 60; // 25 minutos em segundos
+
+    function atualizarTimer() {
+      const minutes = Math.floor(pomodoroTimeLeft / 60).toString().padStart(2, "0");
+      const seconds = (pomodoroTimeLeft % 60).toString().padStart(2, "0");
+      document.getElementById("timer").innerText = `${minutes}:${seconds}`;
+    }
+
+    function startPomodoro() {
+      if (pomodoroInterval) return; // Já está rodando
+      showNotification("Pomodoro Iniciado! Foco total.");
+      pomodoroInterval = setInterval(() => {
+        if (pomodoroTimeLeft > 0) {
+          pomodoroTimeLeft--;
+          atualizarTimer();
+        } else {
+          clearInterval(pomodoroInterval);
+          pomodoroInterval = null;
+          showNotification("Tempo esgotado! Faça um intervalo.");
+          alert("Pomodoro Concluído! Descanse um pouco.");
+          resetPomodoro();
+        }
+      }, 1000);
+    }
+
+    function pausePomodoro() {
+      if (!pomodoroInterval) return;
+      clearInterval(pomodoroInterval);
+      pomodoroInterval = null;
+      showNotification("Pomodoro Pausado.");
+    }
+
+    function resetPomodoro() {
+      pausePomodoro();
+      pomodoroTimeLeft = 25 * 60;
+      atualizarTimer();
+      showNotification("Pomodoro Reiniciado.");
+    }
+
+    /* ALARME */
+    let alarmCheckInterval = null;
+    function setAlarm() {
+      const alarmInput = document.getElementById("alarmTime").value;
+      const statusDiv = document.getElementById("alarmStatus");
+      
+      if (!alarmInput) {
+        statusDiv.innerText = "Por favor, selecione um horário.";
+        return;
+      }
+      
+      statusDiv.innerText = `Alarme definido para às ${alarmInput}`;
+      showNotification(`Alarme configurado para às ${alarmInput}`);
+      
+      if (alarmCheckInterval) clearInterval(alarmCheckInterval);
+      
+      alarmCheckInterval = setInterval(() => {
+        const now = new Date();
+        const currentTime = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+        
+        if (currentTime === alarmInput) {
+          clearInterval(alarmCheckInterval);
+          statusDiv.innerText = "⏰ O Alarme está tocando!";
+          alert("⏰ Alarme Automático! Hora do seu compromisso.");
+          statusDiv.innerText = "";
+          document.getElementById("alarmTime").value = "";
+        }
+      }, 1000);
+    }
+
+    /* RESPOSTA AUTOMÁTICA */
+    function saveAutoReply() {
+      const msg = document.getElementById("autoReplyMessage").value;
+      localStorage.setItem("autoReply", msg);
+      const status = document.getElementById("replyStatus");
+      status.innerText = "Resposta rápida salva com sucesso!";
+      showNotification("Resposta salva!");
+      setTimeout(() => status.innerText = "", 3000);
+    }
+
+    /* FOCO */
+    let focoAtivo = false;
+
+    function activateFocusMode(){
+      focoAtivo = !focoAtivo;
+      localStorage.setItem("focusMode", focoAtivo);
+      renderFocusUI();
+    }
+
+    function renderFocusUI() {
+      document.getElementById("focusStatus").innerText = focoAtivo ? "Modo foco ativado." : "Modo foco desativado.";
+      document.getElementById("focusStatus").style.color = focoAtivo ? "#10b981" : "#ef4444";
+      document.getElementById("btnFocus").innerText = focoAtivo ? "🎯 Desativar Foco" : "🎯 Ativar Foco";
+    }
+
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden && focoAtivo){
+        alert("Você saiu da aba! Mantenha o foco no sistema!");
+      }
+    });
+
+    /* CRIAR NOVAS AUTOMAÇÕES (Salva como Arrays estruturados) */
+    function createAutomation() {
+      const name = document.getElementById("automationName").value.trim();
+      const desc = document.getElementById("automationDescription").value.trim();
+      const cat = document.getElementById("automationCategory").value;
+      
+      if (!name || !desc) {
+        alert("Por favor, preencha o nome e a descrição da automação.");
+        return;
+      }
+      
+      const automations = JSON.parse(localStorage.getItem("customAutomationsList")) || [];
+      const newAuto = { name, desc, cat, id: Date.now() };
+      automations.push(newAuto);
+      
+      localStorage.setItem("customAutomationsList", JSON.stringify(automations));
+      renderAutomationCard(newAuto);
+      
+      // Limpar campos
+      document.getElementById("automationName").value = "";
+      document.getElementById("automationDescription").value = "";
+      showNotification(`Automação "${name}" criada!`);
+    }
+
+    function renderAutomationCard(auto) {
+      const list = document.getElementById("automationList");
+      const card = document.createElement("div");
+      card.className = "automation-card";
+      card.id = `auto-${auto.id}`;
+      
+      card.innerHTML = `
+        <span style="font-size:12px; background:#dbeafe; color:#2563eb; padding:4px 8px; border-radius:20px; font-weight:bold;">${auto.cat}</span>
+        <h3 style="margin-top:10px;">${auto.name}</h3>
+        <p>${auto.desc}</p>
+        <button class="automation-btn remove" onclick="deleteAutomation(${auto.id})">Deletar</button>
+      `;
+      list.appendChild(card);
+    }
+
+    function loadAutomations(){
+      const automations = JSON.parse(localStorage.getItem("customAutomationsList")) || [];
+      document.getElementById("automationList").innerHTML = "";
+      automations.forEach(auto => renderAutomationCard(auto));
+    }
+
+    function deleteAutomation(id) {
+      let automations = JSON.parse(localStorage.getItem("customAutomationsList")) || [];
+      automations = automations.filter(auto => auto.id !== id);
+      localStorage.setItem("customAutomationsList", JSON.stringify(automations));
+      document.getElementById(`auto-${id}`).remove();
+      showNotification("Automação excluída.");
+    }
+
+    /* EXPORT BACKUP */
+    function exportBackup() {
+      const backupData = {
+        tasks: localStorage.getItem("tasks"),
+        customAutomationsList: localStorage.getItem("customAutomationsList"),
+        autoReply: localStorage.getItem("autoReply"),
+        modulesState: localStorage.getItem("modulesState"),
+        darkMode: localStorage.getItem("darkMode"),
+        focusMode: localStorage.getItem("focusMode")
+      };
+      
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "bluesystem_backup.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showNotification("Backup gerado e baixado!");
+    }
+
+    /* LOAD GERAL AO ENTRAR NA PÁGINA */
+    window.onload = () => {
+      if(localStorage.getItem("darkMode") === "true"){
+        document.body.classList.add("dark-mode");
+      }
+
+      focoAtivo = localStorage.getItem("focusMode") === "true";
+      renderFocusUI();
+
+      loadTasks();
+      loadAutomations();
+      loadModulesState();
+
+      const reply = localStorage.getItem("autoReply");
+      if(reply){
+        document.getElementById("autoReplyMessage").value = reply;
+      }
+
+      atualizarTimer();
+    };
+  </script>
+</body>
+</html>
+
+```

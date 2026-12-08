@@ -1,0 +1,231 @@
+/* =========================================
+   CENTRAL DE AUTOMAÇÕES - MESMO ESTILO
+========================================= */
+
+.automation-panel{
+  margin-top:60px;
+}
+
+.automation-panel h2{
+  color:#1e3a8a;
+  text-decoration:underline;
+  text-underline-offset:8px;
+  margin-bottom:35px;
+  font-size:28px;
+}
+
+.automation-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+/* CARDS */
+
+.automation-card{
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  position:relative;
+  border-bottom:5px solid #2563eb;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.automation-card:hover{
+  transform:translateY(-5px);
+}
+
+.automation-card h3{
+  margin-bottom:12px;
+  font-size:22px;
+  color:#1e293b;
+}
+
+.automation-card p{
+  color:#64748b;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+/* INPUTS */
+
+.automation-card input,
+.automation-card textarea{
+  width:100%;
+  border:1px solid #dbeafe;
+  background:#F8FBFF;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:15px;
+  outline:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.automation-card input:focus,
+.automation-card textarea:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.automation-card textarea{
+  resize:none;
+  min-height:100px;
+}
+
+/* BOTÕES */
+
+.automation-btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  background:#2563eb;
+  color:white;
+}
+
+.automation-btn:hover{
+  background:#1d4ed8;
+}
+
+/* STATUS */
+
+.status-box{
+  margin-top:15px;
+  background:#eff6ff;
+  border:1px solid #dbeafe;
+  padding:12px;
+  border-radius:12px;
+  color:#2563eb;
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* LISTA DE AUTOMAÇÕES */
+
+.custom-automations{
+  margin-top:40px;
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  border-bottom:5px solid #2563eb;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.custom-automations h3{
+  margin-bottom:20px;
+  color:#1e293b;
+  font-size:24px;
+}
+
+.custom-automation-item{
+  background:#F8FBFF;
+  border:1px solid #dbeafe;
+  border-left:5px solid #2563eb;
+  border-radius:14px;
+  padding:18px;
+  margin-top:18px;
+  transition:0.3s;
+}
+
+.custom-automation-item:hover{
+  transform:translateX(5px);
+}
+
+.custom-automation-item h4{
+  color:#2563eb;
+  margin-bottom:8px;
+  font-size:18px;
+}
+
+.custom-automation-item p{
+  color:#64748b;
+  line-height:1.5;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+  .automation-panel h2{
+    font-size:24px;
+  }
+
+  .automation-card{
+    padding:22px;
+  }
+
+}
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:bold;
+  color:#1e293b;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+  width:100%;
+  border:1px solid #dbeafe;
+  background:#F8FBFF;
+  padding:14px;
+  border-radius:12px;
+  outline:none;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.input-group textarea{
+  resize:none;
+  min-height:110px;
+}
+#notification{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#2563eb;
+  color:white;
+  padding:15px 20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  opacity:0;
+  transition:0.4s;
+  z-index:999;
+  font-weight:bold;
+}
+.automation-actions{
+  margin-top:20px;
+}
+
+.delete-btn{
+  width:100%;
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  background:#ef4444;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.delete-btn:hover{
+  background:#dc2626;
+}
